@@ -1,0 +1,440 @@
+{
+  "data_release_doi": "10.5066/P1NTVUN5",
+  "datasets": {
+    "emit:continuum_removed": {
+      "merged_field_labels": {},
+      "n_bands": 285,
+      "n_fields": 19,
+      "n_overpass_dates": 4,
+      "n_samples": 83,
+      "overpass_dates": [
+        "2024-02-14",
+        "2024-04-23",
+        "2024-10-07",
+        "2025-04-18"
+      ],
+      "preprocessing": "continuum_removed",
+      "rows_per_date": {
+        "2024-02-14": 45,
+        "2024-04-23": 13,
+        "2024-10-07": 12,
+        "2025-04-18": 13
+      },
+      "sensor": "emit",
+      "targets": {
+        "biomass": {
+          "max": 5988.89,
+          "min": 52.49,
+          "missing": 0,
+          "n": 83
+        },
+        "holocellulose": {
+          "max": 66.12,
+          "min": 23.39,
+          "missing": 0,
+          "n": 83
+        },
+        "lignin": {
+          "max": 8.92,
+          "min": 1.32,
+          "missing": 0,
+          "n": 83
+        },
+        "nitrogen": {
+          "max": 5.27,
+          "min": 1.52,
+          "missing": 0,
+          "n": 83
+        },
+        "nsc": {
+          "max": 71.77,
+          "min": 29.87,
+          "missing": 0,
+          "n": 83
+        }
+      },
+      "wavelength_max_nm": 2492.9238,
+      "wavelength_min_nm": 381.00558
+    },
+    "emit:smoothed": {
+      "merged_field_labels": {
+        "232A": [
+          "2-32A",
+          "2_32A"
+        ],
+        "232C": [
+          "2-32C",
+          "2_32C"
+        ]
+      },
+      "n_bands": 285,
+      "n_fields": 19,
+      "n_overpass_dates": 4,
+      "n_samples": 90,
+      "overpass_dates": [
+        "2024-02-14",
+        "2024-04-23",
+        "2024-10-07",
+        "2025-04-18"
+      ],
+      "preprocessing": "smoothed",
+      "rows_per_date": {
+        "2024-02-14": 45,
+        "2024-04-23": 13,
+        "2024-10-07": 19,
+        "2025-04-18": 13
+      },
+      "sensor": "emit",
+      "targets": {
+        "biomass": {
+          "max": 5988.89,
+          "min": 52.49,
+          "missing": 0,
+          "n": 90
+        },
+        "holocellulose": {
+          "max": 66.12,
+          "min": 20.58,
+          "missing": 0,
+          "n": 90
+        },
+        "lignin": {
+          "max": 8.92,
+          "min": 1.32,
+          "missing": 0,
+          "n": 90
+        },
+        "nitrogen": {
+          "max": 5.27,
+          "min": 1.52,
+          "missing": 0,
+          "n": 90
+        },
+        "nsc": {
+          "max": 74.43,
+          "min": 29.87,
+          "missing": 0,
+          "n": 90
+        }
+      },
+      "wavelength_max_nm": 2492.9238,
+      "wavelength_min_nm": 381.00558
+    },
+    "emit:unsmoothed": {
+      "merged_field_labels": {
+        "232C": [
+          "2-32C",
+          "2_32C"
+        ]
+      },
+      "n_bands": 285,
+      "n_fields": 19,
+      "n_overpass_dates": 4,
+      "n_samples": 90,
+      "overpass_dates": [
+        "2024-02-14",
+        "2024-04-23",
+        "2024-10-07",
+        "2025-04-18"
+      ],
+      "preprocessing": "unsmoothed",
+      "rows_per_date": {
+        "2024-02-14": 45,
+        "2024-04-23": 13,
+        "2024-10-07": 19,
+        "2025-04-18": 13
+      },
+      "sensor": "emit",
+      "targets": {
+        "biomass": {
+          "max": 5988.89,
+          "min": 52.49,
+          "missing": 0,
+          "n": 90
+        },
+        "holocellulose": {
+          "max": 66.12,
+          "min": 20.58,
+          "missing": 0,
+          "n": 90
+        },
+        "lignin": {
+          "max": 8.92,
+          "min": 1.32,
+          "missing": 0,
+          "n": 90
+        },
+        "nitrogen": {
+          "max": 5.27,
+          "min": 1.52,
+          "missing": 0,
+          "n": 90
+        },
+        "nsc": {
+          "max": 74.43,
+          "min": 29.87,
+          "missing": 0,
+          "n": 90
+        }
+      },
+      "wavelength_max_nm": 2492.9238,
+      "wavelength_min_nm": 381.00558
+    },
+    "prisma:continuum_removed": {
+      "merged_field_labels": {},
+      "n_bands": 230,
+      "n_fields": 37,
+      "n_overpass_dates": 13,
+      "n_samples": 413,
+      "overpass_dates": [
+        "2022-02-06",
+        "2022-04-28",
+        "2022-11-17",
+        "2022-12-16",
+        "2022-12-27",
+        "2023-03-19",
+        "2023-03-30",
+        "2023-05-10",
+        "2023-11-23",
+        "2024-01-03",
+        "2024-02-29",
+        "2024-03-24",
+        "2024-04-22"
+      ],
+      "preprocessing": "continuum_removed",
+      "rows_per_date": {
+        "2022-02-06": 44,
+        "2022-04-28": 48,
+        "2022-11-17": 12,
+        "2022-12-16": 50,
+        "2022-12-27": 3,
+        "2023-03-19": 49,
+        "2023-03-30": 31,
+        "2023-05-10": 34,
+        "2023-11-23": 43,
+        "2024-01-03": 26,
+        "2024-02-29": 15,
+        "2024-03-24": 27,
+        "2024-04-22": 31
+      },
+      "sensor": "prisma",
+      "targets": {
+        "biomass": {
+          "max": 8680.66,
+          "min": 52.49,
+          "missing": 0,
+          "n": 413
+        },
+        "holocellulose": {
+          "max": 71.42,
+          "min": 11.54,
+          "missing": 0,
+          "n": 413
+        },
+        "lignin": {
+          "max": 10.72,
+          "min": 0.69,
+          "missing": 0,
+          "n": 413
+        },
+        "nitrogen": {
+          "max": 4.88,
+          "min": 0.71,
+          "missing": 0,
+          "n": 413
+        },
+        "nsc": {
+          "max": 90.13,
+          "min": 24.4,
+          "missing": 0,
+          "n": 413
+        }
+      },
+      "wavelength_max_nm": 2497.115479,
+      "wavelength_min_nm": 406.9934082
+    },
+    "prisma:smoothed": {
+      "merged_field_labels": {},
+      "n_bands": 230,
+      "n_fields": 37,
+      "n_overpass_dates": 13,
+      "n_samples": 440,
+      "overpass_dates": [
+        "2022-02-06",
+        "2022-04-28",
+        "2022-11-17",
+        "2022-12-16",
+        "2022-12-27",
+        "2023-03-19",
+        "2023-03-30",
+        "2023-05-10",
+        "2023-11-23",
+        "2024-01-03",
+        "2024-02-29",
+        "2024-03-24",
+        "2024-04-22"
+      ],
+      "preprocessing": "smoothed",
+      "rows_per_date": {
+        "2022-02-06": 44,
+        "2022-04-28": 63,
+        "2022-11-17": 12,
+        "2022-12-16": 50,
+        "2022-12-27": 3,
+        "2023-03-19": 50,
+        "2023-03-30": 34,
+        "2023-05-10": 34,
+        "2023-11-23": 43,
+        "2024-01-03": 27,
+        "2024-02-29": 15,
+        "2024-03-24": 30,
+        "2024-04-22": 35
+      },
+      "sensor": "prisma",
+      "targets": {
+        "biomass": {
+          "max": 8680.66,
+          "min": 52.49,
+          "missing": 0,
+          "n": 440
+        },
+        "holocellulose": {
+          "max": 71.42,
+          "min": 11.54,
+          "missing": 0,
+          "n": 440
+        },
+        "lignin": {
+          "max": 10.72,
+          "min": 0.69,
+          "missing": 0,
+          "n": 440
+        },
+        "nitrogen": {
+          "max": 4.88,
+          "min": 0.71,
+          "missing": 0,
+          "n": 440
+        },
+        "nsc": {
+          "max": 90.13,
+          "min": 24.4,
+          "missing": 0,
+          "n": 440
+        }
+      },
+      "wavelength_max_nm": 2497.115479,
+      "wavelength_min_nm": 406.9934082
+    },
+    "prisma:unsmoothed": {
+      "merged_field_labels": {},
+      "n_bands": 230,
+      "n_fields": 37,
+      "n_overpass_dates": 13,
+      "n_samples": 442,
+      "overpass_dates": [
+        "2022-02-06",
+        "2022-04-28",
+        "2022-11-17",
+        "2022-12-16",
+        "2022-12-27",
+        "2023-03-19",
+        "2023-03-30",
+        "2023-05-10",
+        "2023-11-23",
+        "2024-01-03",
+        "2024-02-29",
+        "2024-03-24",
+        "2024-04-22"
+      ],
+      "preprocessing": "unsmoothed",
+      "rows_per_date": {
+        "2022-02-06": 44,
+        "2022-04-28": 63,
+        "2022-11-17": 12,
+        "2022-12-16": 50,
+        "2022-12-27": 3,
+        "2023-03-19": 49,
+        "2023-03-30": 35,
+        "2023-05-10": 33,
+        "2023-11-23": 44,
+        "2024-01-03": 25,
+        "2024-02-29": 15,
+        "2024-03-24": 30,
+        "2024-04-22": 39
+      },
+      "sensor": "prisma",
+      "targets": {
+        "biomass": {
+          "max": 8680.66,
+          "min": 52.49,
+          "missing": 0,
+          "n": 442
+        },
+        "holocellulose": {
+          "max": 70.33,
+          "min": 11.54,
+          "missing": 0,
+          "n": 442
+        },
+        "lignin": {
+          "max": 10.72,
+          "min": 0.67,
+          "missing": 0,
+          "n": 442
+        },
+        "nitrogen": {
+          "max": 4.88,
+          "min": 0.71,
+          "missing": 0,
+          "n": 442
+        },
+        "nsc": {
+          "max": 90.13,
+          "min": 26.38,
+          "missing": 116,
+          "n": 326
+        }
+      },
+      "wavelength_max_nm": 2497.115479,
+      "wavelength_min_nm": 406.9934082
+    }
+  },
+  "files": {
+    "emit:continuum_removed": {
+      "filename": "EMIT_cover_crops_2024-2025_smoothed_brightness_normalized_continuum_removed.csv",
+      "sha256": "175ba4e995cfa3d3f3982c562defbc82a05d31299be3ae4949877878d0affd95",
+      "size_bytes": 263946
+    },
+    "emit:smoothed": {
+      "filename": "EMIT_cover_crops_2024-2025_smoothed_brightness_normalized.csv",
+      "sha256": "4173bb1a51403a6a83cb345658cb048828d3c195cbafe0ba37d68d6a031540f4",
+      "size_bytes": 317471
+    },
+    "emit:unsmoothed": {
+      "filename": "EMIT_cover_crops_2024-2025_unsmoothed_brightness_normalized.csv",
+      "sha256": "d03096539a96557ceca1feb29d11e71defb46dbf62416a7ea84d7c7336a8ceb5",
+      "size_bytes": 318210
+    },
+    "prisma:continuum_removed": {
+      "filename": "PRISMA_cover_crops_2022-2024_smoothed_brightness_normalized_continuum_removed.csv",
+      "sha256": "dbd7203690f530b78482d89f7d464de4fa08ed19de7ce5216cd74b255af5955c",
+      "size_bytes": 1176493
+    },
+    "prisma:smoothed": {
+      "filename": "PRISMA_cover_crops_2022-2024_smoothed_brightness_normalized.csv",
+      "sha256": "00d27bb676763154501ea3f1f8d5edc18a988db24f6c881e6f794a333d2f17dc",
+      "size_bytes": 1247536
+    },
+    "prisma:unsmoothed": {
+      "filename": "PRISMA_cover_crops_2022-2024_unsmoothed_brightness_normalized.csv",
+      "sha256": "aadc08b2998b3d06b0a67ac2f3303a9ced32d89096412df8daf71a877a4a1056",
+      "size_bytes": 1253058
+    }
+  },
+  "manifest": {
+    "filename": "sample_manifest.csv",
+    "n_rows": 532,
+    "sha256": "c5ce35134a7c3bac9920fb39ca3dc4c1037b2e22045f04bf219af98250391c8a"
+  }
+}

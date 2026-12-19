@@ -1,0 +1,77 @@
+[data]
+sensors = ["prisma", "emit"]
+traits = ["nitrogen", "biomass", "nsc", "holocellulose", "lignin"]
+headline_traits = ["nitrogen", "biomass"]
+protocols = ["lofo", "lodo"]
+inner_folds = 5
+min_fold_r2_n = 5
+seed = 42
+
+[robustness]
+preprocessings = ["smoothed", "continuum_removed"]
+traits = ["nitrogen", "biomass"]
+models = ["plsr", "ridge_bands", "xgb_bands"]
+band_plans = ["full"]
+
+[targets]
+nitrogen = "Nitrogen"
+biomass = "Biomass"
+nsc = "NSC"
+holocellulose = "Holocellulose"
+lignin = "Lignin"
+
+[dates]
+prisma = "PRISMA_date"
+emit = "EMIT_date"
+
+[bands]
+vnir135 = { start_nm = 472.0, end_nm = 890.0, count = 135 }
+s2_10 = [490.0, 560.0, 665.0, 705.0, 740.0, 783.0, 842.0, 865.0, 1610.0, 2190.0]
+
+[importance]
+regions_nm = [
+    [380.0, 472.0],
+    [472.0, 700.0],
+    [700.0, 750.0],
+    [750.0, 890.0],
+    [890.0, 1350.0],
+    [1350.0, 1450.0],
+    [1450.0, 1800.0],
+    [1800.0, 1950.0],
+    [1950.0, 2450.0],
+    [2450.0, 2500.0],
+]
+
+[verdict]
+no_skill_r2 = 0.0
+useful_r2 = 0.5
+
+[data.files.prisma.unsmoothed]
+filename = "PRISMA_cover_crops_2022-2024_unsmoothed_brightness_normalized.csv"
+url = "https://www.sciencebase.gov/catalog/file/get/695570c4d4be0264355675dc?f=__disk__fe%2F25%2F81%2Ffe258140e66df5db3ae7fba4ffce3583d8705ca1"
+sha256 = "aadc08b2998b3d06b0a67ac2f3303a9ced32d89096412df8daf71a877a4a1056"
+
+[data.files.prisma.smoothed]
+filename = "PRISMA_cover_crops_2022-2024_smoothed_brightness_normalized.csv"
+url = "https://www.sciencebase.gov/catalog/file/get/695570c4d4be0264355675dc?f=__disk__29%2F72%2F99%2F297299c15f4e364edb5ed790c509d5041bf3f844"
+sha256 = "00d27bb676763154501ea3f1f8d5edc18a988db24f6c881e6f794a333d2f17dc"
+
+[data.files.prisma.continuum_removed]
+filename = "PRISMA_cover_crops_2022-2024_smoothed_brightness_normalized_continuum_removed.csv"
+url = "https://www.sciencebase.gov/catalog/file/get/695570c4d4be0264355675dc?f=__disk__fc%2F5f%2F8b%2Ffc5f8b286c21db92a9c02b8933f5825725fe52c7"
+sha256 = "dbd7203690f530b78482d89f7d464de4fa08ed19de7ce5216cd74b255af5955c"
+
+[data.files.emit.unsmoothed]
+filename = "EMIT_cover_crops_2024-2025_unsmoothed_brightness_normalized.csv"
+url = "https://www.sciencebase.gov/catalog/file/get/695570c4d4be0264355675dc?f=__disk__ff%2F49%2Fd1%2Fff49d1743ffdd601dcf1f01156bdad220fcb8a2b"
+sha256 = "d03096539a96557ceca1feb29d11e71defb46dbf62416a7ea84d7c7336a8ceb5"
+
+[data.files.emit.smoothed]
+filename = "EMIT_cover_crops_2024-2025_smoothed_brightness_normalized.csv"
+url = "https://www.sciencebase.gov/catalog/file/get/695570c4d4be0264355675dc?f=__disk__09%2F4c%2F7b%2F094c7b9afd97ea75887d439bebb20af58131e4e9"
+sha256 = "4173bb1a51403a6a83cb345658cb048828d3c195cbafe0ba37d68d6a031540f4"
+
+[data.files.emit.continuum_removed]
+filename = "EMIT_cover_crops_2024-2025_smoothed_brightness_normalized_continuum_removed.csv"
+url = "https://www.sciencebase.gov/catalog/file/get/695570c4d4be0264355675dc?f=__disk__67%2F46%2F81%2F67468141f9652c7512500c63718050a5042ee10a"
+sha256 = "175ba4e995cfa3d3f3982c562defbc82a05d31299be3ae4949877878d0affd95"
