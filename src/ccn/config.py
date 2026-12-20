@@ -45,6 +45,7 @@ class Config:
     targets: dict[str, str]
     date_columns: dict[str, str]
     files: dict[str, dict[str, RawFile]]
+    full135_count: int
     vnir135: tuple[float, float, int]
     s2_centers: tuple[float, ...]
     regions_nm: tuple[tuple[float, float], ...]
@@ -123,6 +124,7 @@ def load_config(path: str | Path = "configs/benchmark.toml") -> Config:
             sensor: {preprocessing: RawFile(**spec) for preprocessing, spec in sensor_files.items()}
             for sensor, sensor_files in data["files"].items()
         }
+        full135_count = int(bands["full135"]["count"])
         vnir = bands["vnir135"]
         vnir135 = (float(vnir["start_nm"]), float(vnir["end_nm"]), int(vnir["count"]))
         s2_centers = tuple(float(value) for value in bands["s2_10"])
@@ -146,6 +148,7 @@ def load_config(path: str | Path = "configs/benchmark.toml") -> Config:
             targets={str(key): str(value) for key, value in targets.items()},
             date_columns={str(key): str(value) for key, value in date_columns.items()},
             files=files,
+            full135_count=full135_count,
             vnir135=vnir135,
             s2_centers=s2_centers,
             regions_nm=regions_nm,
@@ -179,6 +182,8 @@ def _validate(config: Config) -> None:
         if missing:
             raise ConfigError(f"Sensor '{sensor}' is missing files for: {sorted(missing)}")
 
+    if config.full135_count < 2:
+        raise ConfigError("bands.full135 needs count > 1")
     start, end, count = config.vnir135
     if not (start < end and count > 1):
         raise ConfigError("bands.vnir135 needs start_nm < end_nm and count > 1")

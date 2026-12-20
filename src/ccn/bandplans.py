@@ -9,7 +9,7 @@ import numpy as np
 from ccn.config import Config
 from ccn.data import DataValidationError, Spectra
 
-BAND_PLAN_NAMES = ("full", "vnir135", "s2_10")
+BAND_PLAN_NAMES = ("full", "full135", "vnir135", "s2_10")
 INDEX_CENTERS_NM = np.array([560.0, 665.0, 705.0, 842.0])
 INDEX_NAMES = ("ndvi", "gndvi", "ndre", "cigreen", "ciredge", "mcari", "osavi")
 
@@ -33,7 +33,9 @@ def get_band_plan(cfg: Config, name: str, sensor_wavelengths_nm: np.ndarray) -> 
     source = np.asarray(sensor_wavelengths_nm, dtype=float)
     if name == "full":
         return BandPlan(name=name, wavelengths_nm=source.copy())
-    if name == "vnir135":
+    if name == "full135":
+        target = np.linspace(source[0], source[-1], cfg.full135_count)
+    elif name == "vnir135":
         start, end, count = cfg.vnir135
         target = np.linspace(start, end, count)
     elif name == "s2_10":

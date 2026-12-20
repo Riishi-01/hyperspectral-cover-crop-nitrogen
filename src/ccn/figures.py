@@ -42,7 +42,12 @@ MODEL_MARKERS = {
     "xgb_bands": "D",
     "xgb_pca": "v",
 }
-PLAN_LABELS = {"full": "Full hyperspectral", "vnir135": "VNIR 135", "s2_10": "Sentinel-2 10"}
+PLAN_LABELS = {
+    "full": "Full hyperspectral",
+    "full135": "Full-range 135",
+    "vnir135": "VNIR 135",
+    "s2_10": "Sentinel-2 10",
+}
 SENSOR_LABELS = {"prisma": "PRISMA", "emit": "EMIT"}
 PROTOCOL_LABELS = {"lofo": "LOFO · new field", "lodo": "LODO · new date"}
 TRAIT_LABELS = {"nitrogen": "Tissue nitrogen (% DM)", "biomass": "Dry biomass (kg/ha)"}
@@ -310,7 +315,7 @@ def plot_wavelength_importance(cfg: Config) -> None:
 
 
 def plot_band_plan_accuracy(cfg: Config) -> None:
-    """Pooled R² for full hyperspectral, VNIR135 and Sentinel-2 band plans."""
+    """Pooled R² for full, full-range control, VNIR135 and Sentinel-2 band plans."""
     metrics = _read_table(cfg, "main_nitrogen_biomass.csv")
     lookup = _metric_lookup(metrics)
     columns = [(sensor, protocol) for sensor in cfg.sensors for protocol in cfg.protocols]
@@ -353,7 +358,7 @@ def plot_band_plan_accuracy(cfg: Config) -> None:
             ax.axhline(0.0, color="#777777", linestyle="--", linewidth=0.8)
             ax.set_xticks(x_positions)
             ax.set_xticklabels(
-                [PLAN_LABELS[name] for name in BAND_PLAN_NAMES], rotation=15, ha="right"
+                [PLAN_LABELS[name] for name in BAND_PLAN_NAMES], rotation=25, ha="right"
             )
             if row_number == 0:
                 ax.set_title(f"{SENSOR_LABELS[sensor]} · {PROTOCOL_LABELS[protocol]}")

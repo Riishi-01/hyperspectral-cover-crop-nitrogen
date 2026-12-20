@@ -26,7 +26,7 @@ def test_nested_cv_checkpoint_resume_and_report(
         protocol="lofo",
         trait="nitrogen",
         models=("plsr", "xgb_pca"),
-        band_plans=("full", "s2_10"),
+        band_plans=("full", "full135", "s2_10"),
     )
     checksum = sha256_file(cfg.manifest_path)
     runs_root = cfg.runs_dir / "main"
@@ -38,11 +38,11 @@ def test_nested_cv_checkpoint_resume_and_report(
     predictions = pd.read_csv(checkpoint / "predictions.csv")
     tuning = pd.read_csv(checkpoint / "tuning.csv")
     n_samples = len(tiny_dataset.meta)
-    assert len(predictions) == n_samples * 2 * 2
+    assert len(predictions) == n_samples * 2 * 3
     assert set(predictions["sample_id"]) == set(tiny_dataset.meta["sample_id"])
-    assert predictions.groupby("sample_id").size().eq(4).all()
+    assert predictions.groupby("sample_id").size().eq(6).all()
     assert predictions["y_pred"].ge(0).all()
-    assert len(tuning) == 5 * 2 * 2
+    assert len(tuning) == 5 * 2 * 3
     parsed_params = [json.loads(value) for value in tuning["best_params"]]
     assert all(isinstance(value, dict) and value for value in parsed_params)
 
@@ -57,12 +57,19 @@ def test_nested_cv_checkpoint_resume_and_report(
         "secondary_traits.csv",
         "fold_metrics.csv",
         "bandplan_deltas.csv",
+        "metric_uncertainty.csv",
+        "bandplan_paired_tests.csv",
         "importance_by_region.csv",
         "predictions.csv.gz",
     ):
         assert (cfg.tables_dir / name).is_file()
+    assert len(built["uncertainty"]) == 2 * 3
+    assert len(built["paired_tests"]) == 2 * 3
     assert cfg.fact_pack_path.is_file()
     pack = json.loads(cfg.fact_pack_path.read_text())
+    assert pack["uncertainty_settings"]["resample_unit"] == "outer_fold"
+    assert len(pack["metric_uncertainty"]) == len(built["uncertainty"])
+    assert len(pack["band_plan_paired_tests"]) == len(built["paired_tests"])
     metrics = built["metrics"]
     row = metrics[
         (metrics["trait"] == "nitrogen")
@@ -76,6 +83,7 @@ def test_nested_cv_checkpoint_resume_and_report(
     assert fact["rmse"] == pytest.approx(row["rmse"])
     assert fact["n_samples"] == n_samples
     assert "xgb_pca" in pack["headline"]["nitrogen"]["prisma"]["lofo"]["s2_10"]
+    assert "plsr" in pack["headline"]["nitrogen"]["prisma"]["lofo"]["full135"]
     assert pack["dataset"]["prisma"]["n_samples"] == n_samples
     assert pack["dataset"]["prisma"]["measured"]["nitrogen"] == n_samples
 

@@ -15,6 +15,13 @@ from ccn.data import DATA_RELEASE_DOI, TARGET_COLUMNS, DataValidationError, sha2
 from ccn.evaluation import IMPORTANCE_COLUMNS, PREDICTION_COLUMNS, TUNING_COLUMNS
 from ccn.metrics import METRIC_KEYS, fold_metrics, summarize_metrics
 from ccn.models import MODEL_IDS
+from ccn.uncertainty import (
+    BOOTSTRAP_RESAMPLES,
+    CI_LEVEL,
+    PERMUTATION_DRAWS,
+    bootstrap_metric_table,
+    paired_band_plan_tests,
+)
 
 LOGGER = logging.getLogger(__name__)
 
@@ -270,6 +277,8 @@ def _build_fact_pack(
     metrics: pd.DataFrame,
     deltas: pd.DataFrame,
     importance_summary: pd.DataFrame,
+    uncertainty: pd.DataFrame,
+    paired_tests: pd.DataFrame,
 ) -> dict[str, object]:
     primary = metrics[metrics["preprocessing"] == "unsmoothed"]
     headline_rows = primary[primary["trait"].isin(cfg.headline_traits)]
@@ -301,6 +310,16 @@ def _build_fact_pack(
         "best_full_band": _best_full_band(metrics, cfg),
         "band_plan_deltas": records(deltas),
         "importance_by_region": records(importance_summary),
+        "uncertainty_settings": {
+            "ci_level": CI_LEVEL,
+            "resample_unit": "outer_fold",
+            "n_bootstrap": BOOTSTRAP_RESAMPLES,
+            "n_permutations": PERMUTATION_DRAWS,
+            "bootstrap_seed": cfg.seed,
+            "permutation_seed": cfg.seed + 1,
+        },
+        "metric_uncertainty": records(uncertainty),
+        "band_plan_paired_tests": records(paired_tests),
     }
 
 
@@ -311,6 +330,19 @@ def build_results(cfg: Config) -> dict[str, object]:
     folds = fold_metrics(predictions, FOLD_KEYS, cfg.min_fold_r2_n)
     deltas = _band_plan_deltas(metrics, folds)
     importance_summary = _importance_summary(importance)
+    unsmoothed_predictions = predictions[predictions["preprocessing"] == "unsmoothed"].sort_values(
+        [*BASE_KEYS, "outer_fold", "sample_id"]
+    )
+    uncertainty = bootstrap_metric_table(
+        unsmoothed_predictions, n_resamples=BOOTSTRAP_RESAMPLES, seed=cfg.seed, ci_level=CI_LEVEL
+    )
+    paired_tests = paired_band_plan_tests(
+        unsmoothed_predictions,
+        n_bootstrap=BOOTSTRAP_RESAMPLES,
+        n_permutations=PERMUTATION_DRAWS,
+        seed=cfg.seed + 1,
+        ci_level=CI_LEVEL,
+    )
 
     primary_mask = metrics["preprocessing"] == "unsmoothed"
     headline_mask = metrics["trait"].isin(cfg.headline_traits)
@@ -319,6 +351,8 @@ def build_results(cfg: Config) -> dict[str, object]:
         "secondary_traits.csv": metrics[primary_mask & ~headline_mask],
         "fold_metrics.csv": folds[folds["preprocessing"] == "unsmoothed"],
         "bandplan_deltas.csv": deltas,
+        "metric_uncertainty.csv": uncertainty,
+        "bandplan_paired_tests.csv": paired_tests,
         "importance_by_region.csv": importance_summary,
     }
     robustness = metrics[~primary_mask]
@@ -330,9 +364,6 @@ def build_results(cfg: Config) -> dict[str, object]:
         frame.to_csv(cfg.tables_dir / name, index=False)
         LOGGER.info("Wrote %s (%d rows)", cfg.tables_dir / name, len(frame))
 
-    unsmoothed_predictions = predictions[predictions["preprocessing"] == "unsmoothed"].sort_values(
-        [*BASE_KEYS, "outer_fold", "sample_id"]
-    )
     unsmoothed_predictions.to_csv(
         cfg.tables_dir / "predictions.csv.gz", index=False, compression="gzip"
     )
@@ -340,7 +371,9 @@ def build_results(cfg: Config) -> dict[str, object]:
         "Wrote %s (%d rows)", cfg.tables_dir / "predictions.csv.gz", len(unsmoothed_predictions)
     )
 
-    fact_pack = _build_fact_pack(cfg, metrics, deltas, importance_summary)
+    fact_pack = _build_fact_pack(
+        cfg, metrics, deltas, importance_summary, uncertainty, paired_tests
+    )
     cfg.fact_pack_path.write_text(json.dumps(fact_pack, indent=2, sort_keys=False) + "\n")
     LOGGER.info("Wrote %s", cfg.fact_pack_path)
     return {
@@ -348,6 +381,8 @@ def build_results(cfg: Config) -> dict[str, object]:
         "folds": folds,
         "deltas": deltas,
         "importance": importance_summary,
+        "uncertainty": uncertainty,
+        "paired_tests": paired_tests,
         "predictions": predictions,
         "tuning": tuning,
         "fact_pack": fact_pack,

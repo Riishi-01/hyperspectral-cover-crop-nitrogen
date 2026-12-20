@@ -127,10 +127,15 @@ def test_load_dataset_rejects_bad_targets_dates_and_duplicates(temp_config: Conf
 def test_band_plans_resample_at_expected_wavelengths(temp_config: Config) -> None:
     source_wavelengths = np.linspace(400.0, 2500.0, 60)
     full = get_band_plan(temp_config, "full", source_wavelengths)
+    full135 = get_band_plan(temp_config, "full135", source_wavelengths)
     vnir = get_band_plan(temp_config, "vnir135", source_wavelengths)
     sentinel = get_band_plan(temp_config, "s2_10", source_wavelengths)
 
     assert np.array_equal(full.wavelengths_nm, source_wavelengths)
+    assert full135.wavelengths_nm.size == 135
+    assert full135.wavelengths_nm[0] == source_wavelengths[0]
+    assert full135.wavelengths_nm[-1] == source_wavelengths[-1]
+    assert np.all(np.diff(full135.wavelengths_nm) > 0)
     assert vnir.wavelengths_nm.size == 135
     assert vnir.wavelengths_nm[0] == 472.0
     assert vnir.wavelengths_nm[-1] == 890.0

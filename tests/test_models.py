@@ -8,6 +8,7 @@ from ccn.config import Config
 from ccn.importance import band_importance, shares_by_region
 from ccn.metrics import METRIC_KEYS, fold_metrics, regression_metrics, summarize_metrics
 from ccn.models import MODEL_IDS, build_model, limit_param_grid
+from ccn.uncertainty import bootstrap_metric_table, paired_band_plan_tests
 
 
 @pytest.mark.parametrize("model_id", MODEL_IDS)
@@ -133,3 +134,70 @@ def test_regression_metrics_and_fold_summaries() -> None:
     assert row["fold_rmse_sd"] == pytest.approx(by_fold["rmse"].std(ddof=1))
     assert row["fold_r2_mean"] == pytest.approx(by_fold.loc["fold_b", "r2"])
     assert np.isnan(row["fold_r2_sd"])
+
+
+def test_grouped_bootstrap_and_paired_band_plan_tests() -> None:
+    records: list[dict[str, object]] = []
+    rng = np.random.default_rng(11)
+    rows = [
+        ("fold_a", [1.0, 2.0, 3.0], [1.0, 2.0, 3.0], [1.1, 2.0, 2.9]),
+        ("fold_b", [2.0, 3.0, 4.0], [2.0, 3.0, 4.0], [2.5, 3.2, 3.8]),
+        ("fold_c", [3.0, 4.0, 5.0], [3.0, 4.0, 5.0], [3.2, 4.4, 4.6]),
+        ("fold_d", [4.0, 5.0, 6.0], [4.0, 5.0, 6.0], [4.1, 5.3, 5.5]),
+    ]
+    for fold, true_values, full_pred, reduced_pred in rows:
+        for index, (true, full, reduced) in enumerate(zip(true_values, full_pred, reduced_pred)):
+            for plan, pred in (("full", full), ("vnir135", reduced)):
+                records.append(
+                    {
+                        "sensor": "prisma",
+                        "preprocessing": "unsmoothed",
+                        "protocol": "lofo",
+                        "trait": "nitrogen",
+                        "band_plan": plan,
+                        "model": "plsr",
+                        "outer_fold": fold,
+                        "sample_id": f"{fold}-{index}",
+                        "y_true": true,
+                        "y_pred": pred + rng.normal(0, 0.01),
+                    }
+                )
+    predictions = pd.DataFrame(records)
+    uncertainty = bootstrap_metric_table(predictions, n_resamples=200, seed=7)
+    assert len(uncertainty) == 2
+    assert (uncertainty["r2_ci_low"] <= uncertainty["r2_ci_high"]).all()
+    assert (uncertainty["rmse_ci_low"] <= uncertainty["rmse_ci_high"]).all()
+    for row in uncertainty.itertuples():
+        cell = predictions[predictions["band_plan"] == row.band_plan]
+        expected = regression_metrics(cell["y_true"].to_numpy(), cell["y_pred"].to_numpy())
+        assert row.r2 == pytest.approx(expected["r2"])
+        assert row.rmse == pytest.approx(expected["rmse"])
+        assert row.n_folds == 4
+
+    paired = paired_band_plan_tests(predictions, n_bootstrap=200, n_permutations=200, seed=8)
+    assert len(paired) == 1
+    row = paired.iloc[0]
+    assert row["reference_plan"] == "full"
+    assert row["band_plan"] == "vnir135"
+    full = predictions[predictions["band_plan"] == "full"]
+    reduced = predictions[predictions["band_plan"] == "vnir135"]
+    full_scores = regression_metrics(full["y_true"].to_numpy(), full["y_pred"].to_numpy())
+    reduced_scores = regression_metrics(reduced["y_true"].to_numpy(), reduced["y_pred"].to_numpy())
+    assert row["delta_r2"] == pytest.approx(reduced_scores["r2"] - full_scores["r2"])
+    assert row["delta_rmse"] == pytest.approx(reduced_scores["rmse"] - full_scores["rmse"])
+    assert row["delta_r2_ci_low"] <= row["delta_r2_ci_high"]
+    assert 0.0 < row["p_value_r2"] <= 1.0
+    assert 0.0 < row["p_value_rmse"] <= 1.0
+
+    identical = predictions.copy()
+    full_predictions = full.set_index(["outer_fold", "sample_id"])["y_pred"]
+    mask = identical["band_plan"] == "vnir135"
+    keys = list(zip(identical.loc[mask, "outer_fold"], identical.loc[mask, "sample_id"]))
+    identical.loc[mask, "y_pred"] = [full_predictions.loc[key] for key in keys]
+    no_difference = paired_band_plan_tests(
+        identical, n_bootstrap=100, n_permutations=100, seed=9
+    ).iloc[0]
+    assert no_difference["delta_r2"] == pytest.approx(0.0, abs=1e-12)
+    assert no_difference["delta_rmse"] == pytest.approx(0.0, abs=1e-12)
+    assert no_difference["p_value_r2"] == 1.0
+    assert no_difference["p_value_rmse"] == 1.0
