@@ -1,10 +1,20 @@
-# Cover-Crop Nitrogen from Space: XGBoost, PLSR and Ridge on EMIT & PRISMA Hyperspectral Spectra
+# Hyperspectral Cover-Crop Nitrogen
 
-*Field- and date-held-out validation, wavelength interpretation, and a VNIR-only sensor stress test.*
+*XGBoost, PLSR and Ridge on EMIT & PRISMA hyperspectral spectra — field- and date-held-out validation, wavelength interpretation, and a VNIR-only sensor stress test.*
 
 One brightness-normalised hyperspectral pixel spectrum goes in; cover-crop tissue nitrogen, dry biomass and three supporting composition traits come out. The benchmark asks two harder questions: does a model transfer to a new field and to a new satellite overpass, and how much accuracy survives when the spectrum is reduced to a full-range 135-band control, a 135-band VNIR-only plan or a 10-band Sentinel-2 view?
 
 The pipeline uses only the spectrum. Field, plot, species and date are never model inputs.
+
+```mermaid
+flowchart LR
+  A[USGS EMIT + PRISMA CSVs] --> B[ccn prepare<br/>checksum, audit, manifest]
+  B --> C[ccn evaluate<br/>LOFO/LODO nested CV<br/>checkpoints: results/runs]
+  C --> D[ccn report<br/>tables, tests, fact_pack, figures]
+  D --> E[ccn fit-final<br/>fitted artifacts + artifacts.csv]
+  C -. optional .-> F[robustness runs<br/>smoothed / continuum-removed]
+  F --> D
+```
 
 ## Headline findings
 

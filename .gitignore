@@ -4,6 +4,14 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.ipynb_checkpoints/
+.idea/
+.vscode/
 logs/
 data/raw/
 results/runs/

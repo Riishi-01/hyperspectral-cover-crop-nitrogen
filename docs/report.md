@@ -1,6 +1,6 @@
-# Cover-Crop Nitrogen from Space: XGBoost, PLSR and Ridge on EMIT & PRISMA Hyperspectral Spectra
+# Hyperspectral Cover-Crop Nitrogen
 
-*Field- and date-held-out validation, wavelength interpretation, and a VNIR-only sensor stress test.*
+*XGBoost, PLSR and Ridge on EMIT & PRISMA hyperspectral spectra — field- and date-held-out validation, wavelength interpretation, and a VNIR-only sensor stress test.*
 
 ## Executive summary
 
